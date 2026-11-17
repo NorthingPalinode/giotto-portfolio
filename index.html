@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN" data-motion="on">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0b10">
+    <meta name="description" content="Giotto 的个人作品集。计算机专业研究生，关注 AI Agent、信息检索和产品开发。">
+    <link rel="icon" href="./assets/favicon.png" type="image/png">
+    <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./site.css">
+    <script type="module" src="./site.js"></script>
+    <title>Giotto · AI Builder</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">跳至内容</a>
+    <header class="site-header">
+      <div class="progress" aria-hidden="true"></div>
+      <div class="header-inner shell">
+        <a class="identity" href="#top" aria-label="Giotto">
+          <span class="identity-mark" aria-hidden="true">g<span>.</span></span>
+          <span>Giotto</span>
+        </a>
+        <nav class="nav" aria-label="站内导航" data-i18n-label="navLabel">
+          <a href="#work" data-nav-link data-i18n="navWork">作品</a>
+          <a href="#journey" data-nav-link data-i18n="navJourney">经历</a>
+          <a href="#contact" data-nav-link data-i18n="navContact">联系</a>
+        </nav>
+        <div class="header-actions">
+          <button class="language" type="button" id="language" aria-label="Switch to English">EN</button>
+          <a class="header-github" href="https://github.com/NorthingPalinode" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="hero-scene" aria-hidden="true">
+          <img class="hero-art" src="./assets/hero.webp" alt="" fetchpriority="high" decoding="async" width="1600" height="900">
+          <canvas class="hero-traces"></canvas>
+        </div>
+        <div class="hero-inner shell">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow"><span class="status-dot" aria-hidden="true"></span>AI Builder · Research Student</p>
+            <h1 id="hero-heading">Giotto<span aria-hidden="true">.</span></h1>
+            <p class="hero-line" data-i18n="heroLine">从计算机视觉走到 AI 应用。</p>
+            <p class="hero-intro" data-i18n="heroIntro">计算机专业研究生，关注 AI Agent 和信息检索。我喜欢把一个具体的问题，做成能亲手试用的产品。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#work"><span data-i18n="seeWork">查看作品</span><span aria-hidden="true">↘</span></a>
+              <a class="button button-subtle" href="#journey"><span data-i18n="seeJourney">认识我</span><span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div class="hero-foot">
+            <a class="down-link" href="#work"><span aria-hidden="true">↓</span><span data-i18n="explore">往下探索</span></a>
+            <button class="motion-control" id="motion-control" type="button" aria-pressed="false"><span aria-hidden="true" class="motion-icon"></span><span id="motion-label" data-i18n="pauseMotion">暂停动画</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="work section shell" id="work" aria-labelledby="work-heading">
+        <div class="section-head reveal">
+          <h2 id="work-heading" data-i18n="workTitle">作品<span class="period" aria-hidden="true">.</span></h2>
+          <p data-i18n="workIntro">一款 AI 情报阅读器，一款互动历史科普应用。两个项目都让人能沿着线索回到原始证据。</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card signal-card reveal">
+            <div class="project-art signal-art" aria-hidden="true">
+              <div class="signal-window">
+                <div class="signal-topbar"><span class="mini-mark">N</span><span>Northing Signal</span><span class="signal-dots">···</span></div>
+                <div class="signal-body">
+                  <div class="signal-caption" data-i18n="signalWindowTitle">事件时间线</div>
+                  <div class="signal-track">
+                    <span class="signal-node"><i></i><b data-i18n="signalTagRelease">发布</b><span></span></span>
+                    <span class="signal-node"><i></i><b data-i18n="signalTagTest">测评</b><span></span></span>
+                    <span class="signal-node"><i></i><b data-i18n="signalTagUpdate">更正</b><span></span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <p class="project-type" data-i18n="signalType">AI 情报 · 本地阅读器</p>
+              <h3>Northing Signal</h3>
+              <p data-i18n="signalSummary">把模型发布、报道和测评聚合成事件时间线，区分来源的说法与证据，并按话题持续追踪。</p>
+              <div class="project-links">
+                <button class="text-action" type="button" data-project="signal" aria-haspopup="dialog"><span data-i18n="caseStudy">项目详情</span><span aria-hidden="true">↗</span></button>
+                <a class="text-action quiet" href="https://github.com/NorthingPalinode/northing-signal" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card history-card reveal" style="--reveal-delay: 90ms">
+            <div class="project-art history-art">
+              <img src="./assets/ancient-discover.webp" alt="" width="1200" height="600" loading="lazy" decoding="async">
+              <button class="play-project" type="button" data-project="history" data-view="demo" aria-haspopup="dialog" aria-label="播放古代热搜辟谣局短片" data-i18n-label="playHistory"><span aria-hidden="true">▶</span></button>
+            </div>
+            <div class="project-copy">
+              <p class="project-type" data-i18n="historyType">互动科普 · 黑客松作品</p>
+              <h3 data-i18n="historyTitle">古代热搜辟谣局</h3>
+              <p data-i18n="historySummary">把历史传闻做成像素风社交平台。刷热搜、跟古人聊天，再用史料判断传闻真假。</p>
+              <div class="project-links">
+                <button class="text-action" type="button" data-project="history" aria-haspopup="dialog"><span data-i18n="caseStudy">项目详情</span><span aria-hidden="true">↗</span></button>
+                <a class="text-action quiet" href="https://github.com/NorthingPalinode/ancient-hot-search-debunk" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="journey section" id="journey" aria-labelledby="journey-heading">
+        <div class="shell">
+          <div class="section-head reveal">
+            <h2 id="journey-heading" data-i18n="journeyTitle">我的经历<span class="period" aria-hidden="true">.</span></h2>
+            <p data-i18n="journeyIntro">本科做过视觉识别和竞赛，读研后开始把注意力放到大模型、Agent 和可用的产品上。</p>
+          </div>
+          <div class="journey-board reveal">
+            <div class="journey-tabs" role="tablist" aria-orientation="vertical" aria-label="经历阶段" data-i18n-label="journeyLabel">
+              <button type="button" role="tab" id="tab-research" aria-selected="true" aria-controls="journey-panel" data-journey="research"><span data-i18n="journeyNow">现在</span><b data-i18n="journeyResearch">研究生阶段</b><i aria-hidden="true">↗</i></button>
+              <button type="button" role="tab" id="tab-vision" aria-selected="false" aria-controls="journey-panel" data-journey="vision" tabindex="-1"><span data-i18n="journeyBefore">本科</span><b data-i18n="journeyVision">计算机视觉</b><i aria-hidden="true">↗</i></button>
+              <button type="button" role="tab" id="tab-hackathon" aria-selected="false" aria-controls="journey-panel" data-journey="hackathon" tabindex="-1"><span>2026</span><b data-i18n="journeyHackathon">黑客松</b><i aria-hidden="true">↗</i></button>
+            </div>
+            <div class="journey-panel" id="journey-panel" role="tabpanel" aria-labelledby="tab-research" tabindex="0">
+              <p class="eyebrow" id="journey-topic">AI Agent &amp; Information Retrieval</p>
+              <h3 id="journey-name">做能追溯来源的 AI 产品</h3>
+              <p id="journey-description">读研后，我把重心转向大模型与 AI 应用。目前在 Northing Signal 里探索如何检索、聚合和追踪信息，让读者知道一条判断从哪里来。</p>
+              <ul class="chips" id="journey-chips" aria-label="方向"><li>AI Agent</li><li>LLM</li><li>信息检索</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section shell" id="contact" aria-labelledby="contact-heading">
+        <div class="contact-card reveal">
+          <div>
+            <h2 id="contact-heading" data-i18n="contactTitle">聊聊一起做的事<span class="period" aria-hidden="true">.</span></h2>
+            <p data-i18n="contactIntro">欢迎交流 AI 应用、开源项目和黑客松。如果你也在做类似的东西，来打个招呼。</p>
+          </div>
+          <div class="contact-links">
+            <a class="button button-primary" href="https://bonjour.bio/sej74z" target="_blank" rel="noopener noreferrer">Bonjour <span aria-hidden="true">↗</span></a>
+            <a class="button button-subtle" href="https://github.com/NorthingPalinode" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer shell">
+      <span>© 2026 Giotto</span>
+      <a href="#top"><span data-i18n="backTop">返回顶部</span> <span aria-hidden="true">↑</span></a>
+    </footer>
+
+    <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-title">
+      <div class="case-sheet">
+        <header class="case-header">
+          <div><p class="eyebrow" id="case-type"></p><h2 id="case-title"></h2></div>
+          <form method="dialog"><button class="close-button" aria-label="关闭项目详情" data-i18n-label="closeCase" value="close">×</button></form>
+        </header>
+        <div class="case-tabs" role="tablist" aria-label="项目信息" data-i18n-label="caseTabs">
+          <button type="button" id="case-tab-overview" role="tab" aria-selected="true" aria-controls="case-panel" data-case-view="overview" data-i18n="overview">概览</button>
+          <button type="button" id="case-tab-demo" role="tab" aria-selected="false" aria-controls="case-panel" data-case-view="demo" tabindex="-1"></button>
+        </div>
+        <div class="case-body" id="case-panel" role="tabpanel" aria-labelledby="case-tab-overview" tabindex="0"></div>
+        <footer class="case-footer"><a class="button button-subtle" id="case-repo" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo">查看 GitHub 仓库</span><span aria-hidden="true">↗</span></a></footer>
+      </div>
+    </dialog>
+  </body>
+</html>

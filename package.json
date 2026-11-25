@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check site.js && node --check content.js && node --check cloud.js && node --check booking.js && node --check scripts/build.mjs && node --check scripts/serve.mjs",
+    "check": "node --check site.js && node --check content.js && node --check field.js && node --check booking.js && node --check scripts/build.mjs && node --check scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
     "dev": "node scripts/serve.mjs --source"

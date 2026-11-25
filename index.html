@@ -3,392 +3,385 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#09090b">
+    <meta name="theme-color" content="#050507">
     <meta name="color-scheme" content="dark">
-    <meta name="description" content="Giotto 的个人作品集。计算机专业研究生，关注 AI Agent、信息检索和产品开发。欢迎预约 coffee chat。">
+    <meta name="description" content="Giotto 的个人作品集。计算机专业研究生，关注 AI Agent 与信息检索，正在做 Northing Signal。欢迎预约 coffee chat。">
     <meta property="og:title" content="Giotto · AI Builder">
     <meta property="og:description" content="从计算机视觉，走到 AI Agent。作品、方向、经历，以及一杯咖啡的时间。">
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
     <link rel="alternate icon" href="./assets/favicon.png" type="image/png">
     <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="./assets/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./site.css">
     <script>
       (function () {
-        var root = document.documentElement, motion = null;
+        var root = document.documentElement, motion = null, lang = null, seen = null;
         root.classList.add("js");
-        try { motion = localStorage.getItem("giotto-motion"); } catch (e) {}
+        try { motion = localStorage.getItem("giotto-motion"); lang = localStorage.getItem("giotto-language"); seen = sessionStorage.getItem("giotto-seen"); } catch (e) {}
         var on = motion ? motion === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
         root.dataset.motion = on ? "on" : "off";
-        setTimeout(function () { root.classList.add("ready"); }, 2500);
+        if (lang === "en") root.lang = "en";
+        if (seen) root.classList.add("seen");
       })();
     </script>
     <script type="module" src="./site.js"></script>
     <title>Giotto · AI Builder</title>
   </head>
-  <body>
+  <body class="loading">
     <a class="skip-link" href="#main" data-i18n="skip">跳至内容</a>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="fallback-bg" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
+    <div class="cur" aria-hidden="true"></div>
+    <div class="cur-ring" aria-hidden="true"><span></span></div>
+
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-top mono"><span>Giotto — AI Builder</span><span>Index / 2026</span></div>
+      <div class="loader-mid"><div class="loader-word serif"><span>From pixels to agents</span></div></div>
+      <div class="loader-bottom">
+        <div class="loader-num" id="loader-num">000</div>
+        <div class="loader-bar"><i id="loader-bar"></i></div>
+        <div class="mono loader-step" id="loader-step" data-i18n="loaderStep0">采样点云</div>
+      </div>
+    </div>
 
     <header class="nav">
-      <a class="brand" href="#top" aria-label="Giotto">
-        <span class="mark" aria-hidden="true"><i></i></span>
-        <span class="brand-name">Giotto</span><sup class="brand-sup">©26</sup>
-      </a>
+      <a class="brand" href="#top" aria-label="Giotto"><span class="brand-mark" aria-hidden="true"></span>Giotto<sup>©26</sup></a>
       <nav class="nav-links" aria-label="站内导航" data-i18n-label="navLabel">
-        <a href="#work" data-nav-link data-i18n="navWork">作品</a>
-        <a href="#focus" data-nav-link data-i18n="navFocus">方向</a>
-        <a href="#journey" data-nav-link data-i18n="navJourney">经历</a>
-        <a href="#coffee" data-nav-link data-i18n="navCoffee">Coffee chat</a>
+        <a href="#about"><i>01</i><span data-i18n="navAbout">关于</span></a>
+        <a href="#focus"><i>02</i><span data-i18n="navFocus">方向</span></a>
+        <a href="#work"><i>03</i><span data-i18n="navWork">作品</span></a>
+        <a href="#coffee"><i>04</i><span data-i18n="navCoffee">Coffee</span></a>
       </nav>
       <div class="nav-right">
-        <p class="nav-time mono" aria-hidden="true"><time data-clock>--:--:--</time><span>GMT+8</span></p>
+        <span class="nav-time mono" aria-hidden="true"><time data-clock>--:--:--</time> GMT+8</span>
         <button class="icon-btn mono" type="button" id="language" aria-label="Switch to English">EN</button>
-        <a class="btn btn-light btn-sm nav-cta" href="#coffee"><span data-i18n="navCta">约个时间</span><span class="arr" aria-hidden="true">→</span></a>
-        <button class="icon-btn menu-btn" type="button" id="menu-button" aria-expanded="false" aria-controls="menu-sheet"><span class="sr-only" data-i18n="navLabel">站内导航</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+        <a class="pill nav-cta" href="#book" data-magnetic><span data-i18n="navCta">约个时间</span><span class="arr" aria-hidden="true">→</span></a>
       </div>
     </header>
 
-    <div class="menu-sheet" id="menu-sheet" hidden>
-      <nav aria-label="站内导航" data-i18n-label="navLabel">
-        <a href="#work"><span class="mono">01</span><b data-i18n="navWork">作品</b></a>
-        <a href="#focus"><span class="mono">02</span><b data-i18n="navFocus">方向</b></a>
-        <a href="#journey"><span class="mono">03</span><b data-i18n="navJourney">经历</b></a>
-        <a href="#coffee"><span class="mono">04</span><b data-i18n="navCoffee">Coffee chat</b></a>
-      </nav>
-    </div>
+    <aside class="rail mono" aria-hidden="true">
+      <div class="rail-read"><span data-i18n="hudForm">形态</span><div class="rail-form"><span data-hud-form>Type · 名字</span></div></div>
+      <ol class="rail-ticks"><li class="on"></li><li></li><li></li><li></li><li></li><li></li></ol>
+      <div class="rail-read"><span data-i18n="hudPoints">点数</span><b data-hud-pts>—</b></div>
+      <div class="rail-read"><span>FPS</span><b data-hud-fps>—</b></div>
+    </aside>
 
     <main id="main">
-      <!-- ——— Hero ——— -->
-      <section class="hero" id="top" aria-labelledby="hero-heading">
-        <canvas class="cloud" aria-hidden="true"></canvas>
-        <div class="hero-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="hero-inner shell">
-          <div class="hero-top">
-            <p class="mono hero-role"><span class="dot-live" aria-hidden="true"></span><span data-i18n="heroRole">AI Builder · 计算机专业研究生</span></p>
-            <p class="mono hero-index" aria-hidden="true">N° 001 — Portfolio</p>
-          </div>
-
-          <div class="hero-copy">
-            <h1 class="hero-title" id="hero-heading">
-              <span class="line hero-hi"><span data-i18n="heroHi">你好，我是</span></span>
-              <span class="line hero-name"><span>Giotto<i class="hero-dot" aria-hidden="true">.</i></span></span>
-            </h1>
-            <p class="hero-lede fade" data-i18n="heroLede">计算机专业研究生，专注 AI Agent 与信息检索。</p>
-            <p class="hero-sub fade" data-i18n="heroSub">从计算机视觉走到 AI Agent，做能亲手试用、每个结论都能追溯来源的产品。</p>
-            <div class="hero-actions fade">
-              <a class="btn btn-light" href="#work"><span data-i18n="heroWork">查看作品</span><span class="arr" aria-hidden="true">↓</span></a>
-              <a class="btn btn-ghost" href="#coffee"><span data-i18n="heroCoffee">约一杯咖啡</span><span class="arr" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-
-          <div class="hero-bottom fade">
-            <a class="scroll-cue mono" href="#about"><span class="cue-track" aria-hidden="true"><i></i></span><span data-i18n="scroll">向下</span></a>
-            <div class="hud" role="group" aria-label="Point cloud">
-              <div class="hud-row mono"><span data-i18n="hudMode">形态</span><b id="hud-mode">01 / 03</b></div>
-              <div class="hud-row mono"><span data-i18n="hudPoints">点数</span><b id="hud-points">—</b></div>
-              <div class="hud-modes" id="hud-modes">
-                <button type="button" data-mode="0" aria-pressed="true"><span class="mono">01</span><span data-i18n="mode0">视觉 · 3D 扫描</span><i class="hud-bar" aria-hidden="true"></i></button>
-                <button type="button" data-mode="1" aria-pressed="false"><span class="mono">02</span><span data-i18n="mode1">Agent · 协作网络</span><i class="hud-bar" aria-hidden="true"></i></button>
-                <button type="button" data-mode="2" aria-pressed="false"><span class="mono">03</span><span data-i18n="mode2">检索 · 文档索引</span><i class="hud-bar" aria-hidden="true"></i></button>
-              </div>
-              <p class="sr-only" data-i18n="modeHint"></p>
-            </div>
+      <!-- ———————————————— Hero ———————————————— -->
+      <section class="hero" id="top" data-form="0" data-x="0" data-alpha="1">
+        <h1 class="sr-only">Giotto — AI Builder</h1>
+        <div class="hero-fallback" aria-hidden="true">GIOTTO</div>
+        <div class="hero-top mono" data-reveal>
+          <p class="fade" data-i18n="heroRole">(AI Builder)</p>
+          <p class="fade" style="--d:1" data-i18n="heroStudent">计算机专业研究生</p>
+          <p class="fade" style="--d:2" data-i18n="heroIndex">Index — 2026</p>
+        </div>
+        <p class="hero-kicker serif" data-reveal>
+          <span class="line"><span>From <em>pixels</em>&nbsp;</span></span><span class="line"><span style="--d:1">to agents.</span></span>
+        </p>
+        <div class="hero-bottom" data-reveal>
+          <p class="hero-lede fade" data-i18n-html="heroLedeHtml">专注 <b>AI Agent</b> 与 <b>信息检索</b>。从计算机视觉出发，做能亲手试用、每个结论都能追溯来源的产品。</p>
+          <div class="scroll-cue mono fade" style="--d:1" aria-hidden="true"><span data-i18n="scroll">向下</span><i></i></div>
+          <div class="now fade" style="--d:2">
+            <span class="mono" data-i18n="heroNow">正在做</span>
+            <a href="#ns"><span class="live-dot" aria-hidden="true"></span>Northing Signal</a>
           </div>
         </div>
-        <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
       </section>
 
-      <!-- ——— About ——— -->
-      <section class="section about" id="about" aria-labelledby="about-heading">
-        <div class="shell">
-          <div class="rule"><span class="mono rule-n">01</span><h2 class="mono rule-t" id="about-heading" data-i18n="aboutLabel">关于</h2><span class="rule-line" aria-hidden="true"></span><span class="mono rule-meta" aria-hidden="true">Profile</span></div>
-          <div class="about-grid">
-            <p class="statement" id="statement"></p>
-            <dl class="specs reveal">
-              <div><dt class="mono" data-i18n="specNow">正在做</dt><dd><a href="#work">Northing Signal</a></dd></div>
-              <div><dt class="mono" data-i18n="specFocus">方向</dt><dd data-i18n="specFocusV">AI Agent · 信息检索</dd></div>
-              <div><dt class="mono" data-i18n="specTime">本地时间</dt><dd><time class="tabular" data-clock>--:--:--</time> <span class="muted">GMT+8</span></dd></div>
-              <div><dt class="mono" data-i18n="specStatus">状态</dt><dd><span class="dot-live" aria-hidden="true"></span><span data-i18n="specStatusV">开放交流与合作</span></dd></div>
+      <!-- ———————————————— About ———————————————— -->
+      <section class="manifesto" id="about" data-form="1" data-x="0" data-alpha=".5">
+        <div class="sticky">
+          <p class="eyebrow mono" data-i18n="aboutLabel">(01) 关于 — About</p>
+          <p class="manifesto-text" data-statement></p>
+          <div class="manifesto-foot" data-reveal>
+            <p class="manifesto-sub serif fade" data-i18n="statementSub"></p>
+            <dl class="spec mono fade" style="--d:1">
+              <div><dt data-i18n="specNow">正在做</dt><dd>Northing Signal</dd></div>
+              <div><dt data-i18n="specFocus">方向</dt><dd data-i18n="specFocusV">Agent · 检索</dd></div>
+              <div><dt data-i18n="specTime">本地时间</dt><dd><time data-clock>--:--:--</time></dd></div>
+              <div><dt data-i18n="specStatus">状态</dt><dd class="status"><span class="live-dot" aria-hidden="true"></span><span data-i18n="specStatusV">开放交流</span></dd></div>
             </dl>
           </div>
-          <dl class="stats">
-            <div class="stat reveal"><dt><span class="num" data-count="5">5</span><span class="unit">×</span></dt><dd><b data-i18n="stat1">学科竞赛获奖</b><span data-i18n="stat1Note">3 次国奖 · 2 次省奖</span></dd></div>
-            <div class="stat reveal" style="--d:80ms"><dt><span class="num">2</span><span class="unit">nd</span></dt><dd><b data-i18n="stat2">黑客松二等奖</b><span data-i18n="stat2Note">2026 青年 AI 黑客松 · 跨文化赛道</span></dd></div>
-            <div class="stat reveal" style="--d:160ms"><dt><span class="num">1</span><span class="unit">st</span></dt><dd><b data-i18n="stat3">RoboCup 全国一等奖</b><span data-i18n="stat3Note">视觉赛道</span></dd></div>
-          </dl>
         </div>
       </section>
 
-      <!-- ——— Work ——— -->
-      <section class="section work" id="work" aria-labelledby="work-heading">
-        <div class="shell">
-          <div class="rule"><span class="mono rule-n">02</span><p class="mono rule-t" data-i18n="workLabel">精选作品</p><span class="rule-line" aria-hidden="true"></span><span class="mono rule-meta" aria-hidden="true">2 projects</span></div>
-          <header class="sec-head">
-            <h2 class="h-display" id="work-heading"><span class="line"><span>Selected</span></span><span class="line"><span><em>work</em></span></span></h2>
-            <p class="sec-intro reveal" data-i18n="workIntro">一款 AI 情报阅读器，一款互动历史科普应用。</p>
-          </header>
-
-          <article class="project glow reveal">
-            <div class="project-stage" data-open="signal" aria-hidden="true">
-              <div class="stage-light"></div>
-              <div class="app">
-                <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-url mono">northing-signal · localhost</span><span></span></div>
-                <div class="app-body">
-                  <aside class="app-side">
-                    <p class="app-logo"><span>N</span>Northing Signal</p>
-                    <ul class="app-nav"><li class="on" data-i18n="uiTimeline">时间线</li><li data-i18n="uiTopics">话题</li><li data-i18n="uiSources">来源</li><li data-i18n="uiSaved">收藏</li></ul>
-                    <p class="app-h mono" data-i18n="uiTopics">话题</p>
-                    <ul class="app-topics"><li class="on"><i></i><span data-i18n="uiTopicA">模型发布</span></li><li><i></i><span data-i18n="uiTopicB">Agent 框架</span></li><li><i></i><span data-i18n="uiTopicC">评测与基准</span></li></ul>
-                  </aside>
-                  <div class="app-main">
-                    <div class="app-head"><p class="mono" data-i18n="uiEvent">事件 · 某模型新版本发布</p><span class="app-pill"><i></i><span data-i18n="uiTracking">追踪中</span></span></div>
-                    <ol class="app-events">
-                      <li style="--k:0"><span class="ev-dot"></span><div><p class="ev-t"><b data-i18n="uiE1">官方公告</b><time class="mono">D0 09:00</time></p><p class="ev-n" data-i18n="uiE1n">发布方声明</p></div><span class="ev-s" data-i18n="uiE1s">已记录</span></li>
-                      <li style="--k:1"><span class="ev-dot"></span><div><p class="ev-t"><b data-i18n="uiE2">独立测评</b><time class="mono">D1 14:20</time></p><p class="ev-n" data-i18n="uiE2n">对照第三方测试</p></div><span class="ev-s warn" data-i18n="uiE2s">部分支持</span></li>
-                      <li style="--k:2"><span class="ev-dot"></span><div><p class="ev-t"><b data-i18n="uiE3">后续更正</b><time class="mono">D3 10:05</time></p><p class="ev-n" data-i18n="uiE3n">新证据并入同一事件</p></div><span class="ev-s" data-i18n="uiE3s">已更新</span></li>
-                    </ol>
-                  </div>
-                  <aside class="app-meta">
-                    <p class="mono" data-i18n="uiSources">来源</p>
-                    <p class="app-big">12<small data-i18n="uiSourcesN">条来源</small></p>
-                    <p class="mono" data-i18n="uiConfidence">证据强度</p>
-                    <div class="app-meter"><i></i></div>
-                    <svg class="app-spark" viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 34 L12 30 L24 32 L36 22 L48 25 L60 14 L72 18 L84 9 L96 12 L108 5 L120 7"/></svg>
-                  </aside>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="pi-main">
-                <p class="mono pi-num">P—01</p>
-                <h3 class="pi-title">Northing Signal</h3>
-                <p class="pi-sum" data-i18n="signalSummary">把模型发布、报道和测评聚合成事件时间线。</p>
-                <div class="pi-actions">
-                  <button class="btn btn-light" type="button" data-project="signal" aria-haspopup="dialog"><span data-i18n="caseStudy">项目详情</span><span class="arr" aria-hidden="true">↗</span></button>
-                  <a class="btn btn-ghost" href="https://github.com/NorthingPalinode/northing-signal" target="_blank" rel="noopener noreferrer">GitHub<span class="arr" aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-              <dl class="pi-spec">
-                <div><dt class="mono" data-i18n="specType">类型</dt><dd data-i18n="signalType">AI 情报 · 本地阅读器</dd></div>
-                <div><dt class="mono" data-i18n="specStack">技术栈</dt><dd>Python · FastAPI · React</dd></div>
-                <div><dt class="mono" data-i18n="specState">状态</dt><dd><span class="dot-live" aria-hidden="true"></span><span data-i18n="signalYear">进行中</span></dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="project glow reveal">
-            <div class="project-stage" data-open="history" data-open-view="demo" aria-hidden="true">
-              <div class="stage-light warm"></div>
-              <div class="browser">
-                <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-url mono">ancient-hot-search · demo</span><span></span></div>
-                <div class="browser-view">
-                  <img src="./assets/ancient-discover.webp" alt="" width="1200" height="600" loading="lazy" decoding="async">
-                  <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
-                </div>
-              </div>
-              <div class="float-card">
-                <p class="mono"><span class="dot-live" aria-hidden="true"></span><span data-i18n="uiHot">热搜</span><span class="fc-live" data-i18n="uiHotLive">实时</span></p>
-                <ol><li><b>1</b><span></span></li><li><b>2</b><span></span></li><li><b>3</b><span></span></li></ol>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="pi-main">
-                <p class="mono pi-num">P—02</p>
-                <h3 class="pi-title" data-i18n="historyTitle">古代热搜辟谣局</h3>
-                <p class="pi-sum" data-i18n="historySummary">把历史传闻做成像素风社交平台。</p>
-                <div class="pi-actions">
-                  <button class="btn btn-light" type="button" data-project="history" data-view="demo" aria-haspopup="dialog"><span data-i18n="playFilm">播放短片</span><span class="arr" aria-hidden="true">▶</span></button>
-                  <button class="btn btn-ghost" type="button" data-project="history" aria-haspopup="dialog"><span data-i18n="caseStudy">项目详情</span><span class="arr" aria-hidden="true">↗</span></button>
-                  <a class="btn btn-ghost" href="https://github.com/NorthingPalinode/ancient-hot-search-debunk" target="_blank" rel="noopener noreferrer">GitHub<span class="arr" aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-              <dl class="pi-spec">
-                <div><dt class="mono" data-i18n="specType">类型</dt><dd data-i18n="historyType">互动科普 · 黑客松作品</dd></div>
-                <div><dt class="mono" data-i18n="specStack">技术栈</dt><dd>Next.js · React · TypeScript</dd></div>
-                <div><dt class="mono" data-i18n="specState">状态</dt><dd data-i18n="historyYear">2026 · 团队二等奖</dd></div>
-              </dl>
-            </div>
-          </article>
+      <!-- ———————————————— Focus ———————————————— -->
+      <section id="focus">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow mono fade" data-i18n="focusLabel">(02) 方向 — Focus</p>
+          <h2 class="h-big"><span class="line"><span data-i18n="focusTitleA">三种形态，</span></span><span class="line"><span style="--d:1" class="serif dim" data-i18n="focusTitleB">one trajectory.</span></span></h2>
         </div>
+
+        <article class="chapter" data-form="2" data-x=".44" data-alpha="1" data-malpha=".3">
+          <div class="chapter-inner" data-reveal>
+            <div class="chapter-num"><span class="big serif" aria-hidden="true">01</span><span class="mono"><b>Vision</b><span>2022 — 2024</span><span data-i18n="ch1Era">本科</span></span></div>
+            <h3><span class="line"><span data-i18n="ch1Title">看见</span></span><small data-i18n="ch1Sub">COMPUTER VISION · 3D 扫描</small></h3>
+            <p class="desc fade" data-i18n="ch1Desc"></p>
+            <div class="panel fade" style="--d:1">
+              <div class="panel-head mono"><span>Scan report</span><span>RoboCup · Vision</span></div>
+              <dl class="specs mono">
+                <div><dt>Sensor</dt><dd data-i18n="ch1Sensor">3D 点云</dd></div>
+                <div><dt>Task</dt><dd data-i18n="ch1Task">识别 · 测量</dd></div>
+                <div><dt>Role</dt><dd data-i18n="ch1Role">队长</dd></div>
+                <div><dt>Result</dt><dd class="acc" data-i18n="ch1Result">全国一等奖 ×1 · 二等奖 ×1</dd></div>
+              </dl>
+            </div>
+            <ul class="chips fade" style="--d:2" data-i18n-list="ch1Chips" data-hot="2"></ul>
+          </div>
+        </article>
+
+        <article class="chapter" data-form="3" data-x=".44" data-alpha="1" data-malpha=".3">
+          <div class="chapter-inner" data-reveal>
+            <div class="chapter-num"><span class="big serif" aria-hidden="true">02</span><span class="mono"><b>Agents</b><span>2025 — Now</span><span data-i18n="ch2Era">研究生</span></span></div>
+            <h3><span class="line"><span data-i18n="ch2Title">行动</span></span><small data-i18n="ch2Sub">AI AGENTS · 协作网络</small></h3>
+            <p class="desc fade" data-i18n="ch2Desc"></p>
+            <div class="panel fade" style="--d:1">
+              <div class="panel-head mono"><span>agent.run()</span><span data-pipe-time>00.00s</span></div>
+              <ol class="pipe" data-pipe></ol>
+            </div>
+            <ul class="chips fade" style="--d:2" data-i18n-list="ch2Chips" data-hot="2"></ul>
+          </div>
+        </article>
+
+        <article class="chapter" data-form="4" data-x=".44" data-alpha="1" data-malpha=".3">
+          <div class="chapter-inner" data-reveal>
+            <div class="chapter-num"><span class="big serif" aria-hidden="true">03</span><span class="mono"><b>Retrieval</b><span>2026 — Now</span><span data-i18n="ch3Era">Northing Signal</span></span></div>
+            <h3><span class="line"><span data-i18n="ch3Title">追溯</span></span><small data-i18n="ch3Sub">INFORMATION RETRIEVAL · 文档索引</small></h3>
+            <p class="desc fade" data-i18n="ch3Desc"></p>
+            <div class="panel fade" style="--d:1">
+              <div class="panel-head mono"><span>rerank(event)</span><span>4 sources</span></div>
+              <div class="rank" data-rank></div>
+            </div>
+            <a class="text-link fade" style="--d:2" href="#ns"><span data-i18n="ch3Link">看它怎么落进一个产品</span> <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
       </section>
 
-      <!-- ——— Focus ——— -->
-      <section class="section focus" id="focus" aria-labelledby="focus-heading">
-        <div class="shell">
-          <div class="rule"><span class="mono rule-n">03</span><h2 class="mono rule-t" id="focus-heading" data-i18n="focusLabel">方向</h2><span class="rule-line" aria-hidden="true"></span><span class="mono rule-meta" aria-hidden="true">Capabilities</span></div>
-          <div class="bento">
-            <article class="tile tile-agent glow reveal">
-              <p class="mono tile-k">A.01</p>
-              <h3 data-i18n="focusAgentT">AI Agent</h3>
-              <p class="tile-d" data-i18n="focusAgentD"></p>
-              <ol class="agent-viz" id="agent-steps" aria-hidden="true"></ol>
-            </article>
-            <article class="tile tile-awards glow reveal" style="--d:60ms">
-              <p class="mono tile-k">A.04</p>
-              <p class="tile-num"><span data-count="5">5</span><small>×</small></p>
-              <h3 data-i18n="focusAwardsT">竞赛获奖</h3>
-              <p class="tile-d" data-i18n="focusAwardsD">3 次国奖 · 2 次省奖</p>
-            </article>
-            <article class="tile tile-ir glow reveal">
-              <p class="mono tile-k">A.02</p>
-              <h3 data-i18n="focusIrT">信息检索</h3>
-              <p class="tile-d" data-i18n="focusIrD"></p>
-              <ol class="ir-viz" id="ir-rows" aria-hidden="true"></ol>
-            </article>
-            <article class="tile tile-cv glow reveal" style="--d:60ms">
-              <p class="mono tile-k">A.03</p>
-              <h3 data-i18n="focusCvT">计算机视觉</h3>
-              <p class="tile-d" data-i18n="focusCvD"></p>
-              <div class="cv-viz" aria-hidden="true">
-                <svg viewBox="0 0 240 120" class="cv-part"><g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="120" cy="60" r="38"/><circle cx="120" cy="60" r="15"/><path d="M82 60h-14M158 60h14M120 22V10M120 98v12"/></g></svg>
-                <span class="cv-box"><b class="mono">part · 0.97</b></span>
-                <span class="cv-scan"></span>
-                <span class="cv-dim mono">Ø 42.10 mm</span>
+      <!-- ———————————————— Work ———————————————— -->
+      <section class="work" id="work">
+        <header class="work-head" data-reveal>
+          <p class="eyebrow mono fade" data-i18n="workLabel">(03) 作品 — Selected Work</p>
+          <h2 class="h-big"><span class="line"><span>Selected</span></span><span class="line"><span class="serif dim" style="--d:1">work, ’26</span></span></h2>
+          <ol class="work-index mono fade" style="--d:2">
+            <li><a href="#ns"><i>01</i><span>Northing Signal</span><em data-i18n="idxNs">AI 事件情报系统</em></a></li>
+            <li><a href="#ancient"><i>02</i><span data-i18n="historyTitle">古代热搜辟谣局</span><em data-i18n="idxHistory">互动历史科普</em></a></li>
+          </ol>
+        </header>
+
+        <!-- ——— 01 · Northing Signal ——— -->
+        <article class="proj" id="ns" data-form="4" data-x="0" data-alpha=".14" data-norail>
+          <div class="proj-bar mono" data-reveal>
+            <span class="fade"><b>01</b> / <span data-i18n="nsKind">主项目 · 独立设计与全栈开发</span></span>
+            <span class="fade proj-state"><span class="live-dot" aria-hidden="true"></span><span data-i18n="nsPeriod">2026.11 — 至今 · 持续迭代</span></span>
+          </div>
+          <div class="proj-grid">
+            <div class="proj-copy" data-reveal>
+              <h3 class="proj-title"><span class="line"><span>Northing</span></span><span class="line"><span class="serif" style="--d:1">Signal</span></span></h3>
+              <p class="proj-tagline fade" style="--d:2" data-i18n-html="signalTaglineHtml"></p>
+              <p class="proj-intro fade" style="--d:3" data-i18n="signalIntro"></p>
+              <dl class="proj-meta mono fade" style="--d:4">
+                <div><dt data-i18n="metaWhen">时间</dt><dd data-i18n="nsWhen">2026.11 — 至今</dd></div>
+                <div><dt data-i18n="metaRole">角色</dt><dd data-i18n="nsRole">独立设计 · 全栈</dd></div>
+                <div><dt data-i18n="metaScale">规模</dt><dd data-i18n="nsScale">80 信源 · 9 类检索</dd></div>
+                <div><dt data-i18n="metaStack">技术</dt><dd>Python · FastAPI · React</dd></div>
+              </dl>
+              <div class="proj-links fade" style="--d:5">
+                <a class="pill" href="https://github.com/NorthingPalinode/northing-signal" target="_blank" rel="noopener noreferrer" data-magnetic><span data-i18n="signalRepo">GitHub 仓库</span><span class="arr" aria-hidden="true">↗</span></a>
               </div>
-            </article>
-            <article class="tile tile-hack glow reveal" style="--d:120ms">
-              <p class="mono tile-k">A.05</p>
-              <p class="tile-num"><span>2</span><small>nd</small></p>
-              <h3 data-i18n="focusHackT">黑客松</h3>
-              <p class="tile-d" data-i18n="focusHackD"></p>
-            </article>
+            </div>
+            <div class="proj-visual" data-reveal>
+              <div class="proj-frame ns-frame fade" data-tilt>
+                <div class="ns-shots" id="ns-shots" role="tabpanel">
+                  <img class="on" data-ns-view="brief" src="./assets/ns-brief.webp" alt="Northing Signal 今日简报：报头、距你上次来的变化汇总与头条" width="2880" height="1800" loading="lazy" decoding="async">
+                  <img data-ns-view="evidence" src="./assets/ns-evidence.webp" alt="证据时间线：33 篇报道按来源分行、按日排开" width="2880" height="1800" loading="lazy" decoding="async">
+                  <img data-ns-view="trends" src="./assets/ns-trends.webp" alt="动向：19 家公司的动作卡片" width="2880" height="1800" loading="lazy" decoding="async">
+                  <img data-ns-view="roadmap" src="./assets/ns-roadmap.webp" alt="NVIDIA 路线图：按天排列的动作" width="2880" height="1800" loading="lazy" decoding="async">
+                </div>
+                <div class="ns-switch mono" role="tablist" aria-label="产品界面" data-i18n-label="signalTabsLabel">
+                  <button type="button" role="tab" aria-controls="ns-shots" aria-selected="true" data-ns-tab="brief"><span data-i18n="nsTabBrief">今日简报</span><i aria-hidden="true"></i></button>
+                  <button type="button" role="tab" aria-controls="ns-shots" aria-selected="false" data-ns-tab="evidence"><span data-i18n="nsTabEvidence">证据时间线</span><i aria-hidden="true"></i></button>
+                  <button type="button" role="tab" aria-controls="ns-shots" aria-selected="false" data-ns-tab="trends"><span data-i18n="nsTabTrends">动向</span><i aria-hidden="true"></i></button>
+                  <button type="button" role="tab" aria-controls="ns-shots" aria-selected="false" data-ns-tab="roadmap"><span data-i18n="nsTabRoadmap">路线图</span><i aria-hidden="true"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ——— 02 · 古代热搜辟谣局 ——— -->
+        <article class="proj proj-warm" id="ancient" data-form="3" data-x="0" data-alpha=".16" data-norail>
+          <div class="proj-bar mono" data-reveal>
+            <span class="fade"><b>02</b> / <span data-i18n="historyType">互动历史科普 · 黑客松作品</span></span>
+            <span class="fade proj-state" data-i18n="historyYear">2026 · 青年 AI 黑客松 · 团队二等奖</span>
+          </div>
+          <div class="proj-grid">
+            <div class="proj-copy" data-reveal>
+              <h3 class="proj-title"><span class="line"><span data-i18n="historyTitleA">古代热搜</span></span><span class="line"><span class="serif" style="--d:1" data-i18n="historyTitleB">辟谣局</span></span></h3>
+              <p class="proj-tagline fade" style="--d:2" data-i18n-html="historyTaglineHtml"></p>
+              <p class="proj-intro fade" style="--d:3" data-i18n="historySummary"></p>
+              <dl class="proj-meta mono fade" style="--d:4">
+                <div><dt data-i18n="metaWhen">时间</dt><dd>2026</dd></div>
+                <div><dt data-i18n="metaRole">角色</dt><dd data-i18n="historyRole">团队作品</dd></div>
+                <div><dt data-i18n="metaAward">荣誉</dt><dd data-i18n="historyAward">团队二等奖</dd></div>
+                <div><dt data-i18n="metaStack">技术</dt><dd>Next.js · React · TS</dd></div>
+              </dl>
+              <div class="proj-links fade" style="--d:5">
+                <a class="pill" href="https://github.com/NorthingPalinode/ancient-hot-search-debunk" target="_blank" rel="noopener noreferrer" data-magnetic>GitHub <span class="arr" aria-hidden="true">↗</span></a>
+                <button class="pill ghost" type="button" data-open-film data-magnetic><span data-i18n="playFilm">播放短片</span><span class="arr" aria-hidden="true">▶</span></button>
+              </div>
+            </div>
+            <div class="proj-visual" data-reveal>
+              <div class="proj-frame card-visual fade" data-cursor-key="cursorPlay" data-hist data-tilt>
+                <div class="hist">
+                  <img src="./assets/ancient-discover.webp" alt="" width="1200" height="675" loading="lazy" decoding="async">
+                  <video muted loop playsinline preload="none" poster="./assets/ancient-poster.webp" data-src="./assets/ancient-hot-search-promo.mp4" aria-hidden="true"></video>
+                </div>
+                <div class="hist-hot" aria-hidden="true">
+                  <header class="mono"><span data-i18n="hotTitle">热搜 · 古代</span><b data-i18n="hotLive">● 实时</b></header>
+                  <ol data-hot-list></ol>
+                </div>
+                <button class="play" type="button" data-open-video><i aria-hidden="true"></i><span data-i18n="playFilm">播放短片</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ——— Next ——— -->
+        <aside class="next-strip" data-form="4" data-x="0" data-alpha=".2" data-norail data-reveal>
+          <p class="mono fade"><b>03</b> / <span data-i18n="nextType">下一个</span> <span class="dim">2027 —</span></p>
+          <h3 class="serif fade" style="--d:1" data-i18n-html="nextTitleHtml">Your problem,<br>next.</h3>
+          <div class="next-side fade" style="--d:2">
+            <p data-i18n="nextDesc"></p>
+            <div class="term" aria-hidden="true"><b>giotto</b> ~ % agent.plan("<span data-type></span>")<span class="caret"></span></div>
+            <a class="pill" href="#book" data-magnetic><span data-i18n="nextCta">约一杯咖啡</span><span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ———————————————— Record ———————————————— -->
+      <section class="record" data-form="4" data-x="0" data-alpha=".3" data-norail>
+        <div class="marquee" aria-hidden="true"><div class="marquee-track" data-marquee>
+          <span>AI Agent</span><span><b class="serif">Information Retrieval</b></span><span>Computer Vision</span><span><b class="serif">Northing Signal</b></span><span>RoboCup</span><span><b class="serif">Traceable</b></span>
+        </div></div>
+        <div class="numbers" data-reveal>
+          <p class="eyebrow mono fade" data-i18n="recordLabel">(05) 记录 — Record</p>
+          <div class="num-grid">
+            <div class="num fade"><div class="val"><span data-count="5">0</span><sup>×</sup></div><b data-i18n="stat1">学科竞赛获奖</b><span class="mono" data-i18n="stat1Note"></span></div>
+            <div class="num fade" style="--d:1"><div class="val"><span data-count="1">0</span><sup>st</sup></div><b data-i18n="stat2">RoboCup 全国一等奖</b><span class="mono" data-i18n="stat2Note"></span></div>
+            <div class="num fade" style="--d:2"><div class="val"><span data-count="2">0</span><sup>nd</sup></div><b data-i18n="stat3">青年 AI 黑客松</b><span class="mono" data-i18n="stat3Note"></span></div>
           </div>
         </div>
       </section>
 
-      <!-- ——— Journey ——— -->
-      <section class="section journey" id="journey" aria-labelledby="journey-heading">
-        <div class="shell">
-          <div class="rule"><span class="mono rule-n">04</span><h2 class="mono rule-t" id="journey-heading" data-i18n="journeyLabel">经历</h2><span class="rule-line" aria-hidden="true"></span><span class="mono rule-meta" aria-hidden="true">2024 — Now</span></div>
-          <ol class="timeline" id="timeline">
-            <li class="row reveal" data-stage="research" data-when="stageResearch"></li>
-            <li class="row reveal" data-stage="hackathon" data-when="stageHackathon"></li>
-            <li class="row reveal" data-stage="vision" data-when="stageVision"></li>
-          </ol>
+      <!-- ———————————————— Coffee ———————————————— -->
+      <section class="coffee" id="coffee" data-form="5" data-x=".46" data-alpha="1" data-malpha=".35" data-accent="#ffb36b" data-tint="#ffe6cc">
+        <div class="coffee-inner" data-reveal>
+          <p class="eyebrow mono fade" data-i18n="coffeeLabel">(06) Coffee chat — 30 min</p>
+          <h2 class="serif"><span class="line"><span>Let’s grab</span></span><span class="line"><span style="--d:1">a <span class="warm">coffee.</span></span></span></h2>
+          <p class="fade" style="--d:2" data-i18n="coffeeIntro"></p>
+          <div class="cta-row fade" style="--d:3">
+            <a class="cta-big" href="#book" data-magnetic><span data-i18n="coffeeCta">选一个时间</span><i aria-hidden="true">↓</i></a>
+            <button class="pill" type="button" data-open-wechat data-magnetic><span data-i18n="contactWeChat">微信</span><span class="arr" aria-hidden="true">↗</span></button>
+          </div>
+          <div class="coffee-meta mono fade" style="--d:4">
+            <div><span data-i18n="metaDuration">时长</span><b data-i18n="metaDurationV">30 分钟</b></div>
+            <div><span data-i18n="metaTz">时区</span><b data-i18n="metaTzV">北京时间 GMT+8</b></div>
+            <div><span data-i18n="metaHours">每天</span><b data-i18n="metaHoursV">14:00 – 21:00</b></div>
+          </div>
         </div>
       </section>
 
-      <!-- ——— Coffee chat ——— -->
-      <section class="section coffee" id="coffee" aria-labelledby="coffee-heading">
-        <div class="shell">
-          <div class="rule"><span class="mono rule-n">05</span><p class="mono rule-t" data-i18n="coffeeLabel">Coffee chat</p><span class="rule-line" aria-hidden="true"></span><span class="mono rule-meta" aria-hidden="true">30 min</span></div>
-          <header class="sec-head">
-            <h2 class="h-display" id="coffee-heading"><span class="line"><span>Let’s grab</span></span><span class="line"><span><em>a coffee.</em></span></span></h2>
-            <p class="sec-intro reveal" data-i18n="coffeeIntro">30 分钟，线上或线下。</p>
-          </header>
+      <section class="book" id="book" data-form="5" data-x="0" data-alpha=".22" data-accent="#ffb36b" data-tint="#ffe6cc" data-norail aria-labelledby="sched-title">
+        <div class="sched" id="sched" data-step="pick" data-reveal>
+          <aside class="sched-info">
+            <span class="brand-mark big" aria-hidden="true"></span>
+            <p class="mono sched-host">Giotto</p>
+            <h3 id="sched-title" data-i18n="schedTitle">Coffee chat</h3>
+            <ul class="sched-meta">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="schedDuration">30 分钟</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="12" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg><div class="seg" id="format-seg" role="radiogroup"></div></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5Z"/></svg><span id="tz-label">北京时间 · GMT+8</span></li>
+            </ul>
+            <p class="sched-desc" data-i18n="schedDesc"></p>
+            <div class="sched-pick" id="sched-chosen" hidden><span class="mono" data-i18n="msgTime">时间</span><b id="chosen-text"></b></div>
+          </aside>
 
-          <div class="sched glow reveal" id="sched" data-step="pick">
-            <aside class="sched-info">
-              <span class="mark mark-lg" aria-hidden="true"><i></i></span>
-              <p class="mono sched-host">Giotto</p>
-              <h3 data-i18n="schedTitle">Coffee chat</h3>
-              <ul class="sched-meta">
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="schedDuration">30 分钟</span></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="12" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg><div class="seg" id="format-seg" role="radiogroup"></div></li>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5Z"/></svg><span id="tz-label">北京时间 · GMT+8</span></li>
-              </ul>
-              <p class="sched-desc" data-i18n="schedDesc"></p>
-              <div class="sched-pick" id="sched-chosen" hidden><span class="mono" data-i18n="msgTime">时间</span><b id="chosen-text"></b></div>
-            </aside>
-
-            <div class="sched-panel sched-cal" id="sched-pick-panel">
-              <div class="cal">
-                <div class="cal-head">
-                  <p id="cal-month"></p>
-                  <div class="cal-nav">
-                    <button type="button" class="icon-btn" id="cal-prev" data-i18n-label="prevMonth" aria-label="上个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
-                    <button type="button" class="icon-btn" id="cal-next" data-i18n-label="nextMonth" aria-label="下个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
-                  </div>
+          <div class="sched-panel sched-cal" id="sched-pick-panel">
+            <div class="cal">
+              <div class="cal-head">
+                <p id="cal-month"></p>
+                <div class="cal-nav">
+                  <button type="button" class="icon-btn" id="cal-prev" data-i18n-label="prevMonth" aria-label="上个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+                  <button type="button" class="icon-btn" id="cal-next" data-i18n-label="nextMonth" aria-label="下个月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
                 </div>
-                <div class="cal-week mono" id="cal-week" aria-hidden="true"></div>
-                <div class="cal-grid" id="cal-grid" role="grid"></div>
               </div>
-              <div class="slots">
-                <p class="slots-head" id="slots-head"></p>
-                <div class="slots-list" id="slots-list"></div>
-                <p class="slots-empty" id="slots-empty" hidden data-i18n="noSlots"></p>
-              </div>
+              <div class="cal-week mono" id="cal-week" aria-hidden="true"></div>
+              <div class="cal-grid" id="cal-grid" role="grid"></div>
             </div>
-
-            <form class="sched-panel sched-form" id="sched-form" hidden novalidate>
-              <button class="back mono" type="button" id="sched-back"><span aria-hidden="true">←</span> <span data-i18n="back">返回</span></button>
-              <div class="fields">
-                <label class="field"><span class="mono" data-i18n="fieldName">称呼</span><input name="name" autocomplete="name" maxlength="40" required><em class="err" data-err="name" hidden></em></label>
-                <label class="field"><span class="mono" data-i18n="fieldContact">联系方式</span><input name="contact" autocomplete="email" maxlength="80" required data-ph="fieldContactHint"><em class="err" data-err="contact" hidden></em></label>
-                <fieldset class="field field-wide"><legend class="mono" data-i18n="fieldTopic">想聊什么</legend><div class="chips" id="topic-chips"></div><em class="err" data-err="topic" hidden></em></fieldset>
-                <label class="field field-wide"><span class="mono" data-i18n="fieldNote">补充（可选）</span><textarea name="note" rows="3" maxlength="600" data-ph="fieldNoteHint"></textarea></label>
-              </div>
-              <button class="btn btn-light btn-wide" type="submit"><span data-i18n="confirm">确认预约</span><span class="arr" aria-hidden="true">→</span></button>
-            </form>
-
-            <div class="sched-panel sched-done" id="sched-done" hidden tabindex="-1">
-              <svg class="done-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m16 27 7 7 13-15"/></svg>
-              <h3 data-i18n="doneTitle">预约请求已生成</h3>
-              <p class="done-text" data-i18n="doneText"></p>
-              <dl class="done-sum" id="done-sum"></dl>
-              <div class="done-actions">
-                <a class="btn btn-light" id="done-cal" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="doneCal">在 Cal.com 锁定时间</span><span class="arr" aria-hidden="true">↗</span></a>
-                <a class="btn btn-light" id="done-email" hidden><span data-i18n="doneEmail">发送预约邮件</span><span class="arr" aria-hidden="true">↗</span></a>
-                <button class="btn btn-ghost" type="button" id="done-copy"><span data-i18n="doneCopy">复制预约信息</span></button>
-                <button class="btn btn-ghost" type="button" id="done-contact" data-open-wechat aria-haspopup="dialog" aria-controls="wechat-dialog"><span data-i18n="doneContact">通过微信发给我</span><span class="arr" aria-hidden="true">→</span></button>
-              </div>
-              <button class="back mono" type="button" id="done-edit"><span aria-hidden="true">↺</span> <span data-i18n="doneEdit">重新选择</span></button>
+            <div class="slots">
+              <p class="slots-head" id="slots-head"></p>
+              <div class="slots-list" id="slots-list"></div>
+              <p class="slots-empty" id="slots-empty" hidden data-i18n="noSlots"></p>
             </div>
+          </div>
+
+          <form class="sched-panel sched-form" id="sched-form" hidden novalidate>
+            <button class="back mono" type="button" id="sched-back"><span aria-hidden="true">←</span> <span data-i18n="back">返回</span></button>
+            <div class="fields">
+              <label class="field"><span class="mono" data-i18n="fieldName">称呼</span><input name="name" autocomplete="name" maxlength="40" required><em class="err" data-err="name" hidden></em></label>
+              <label class="field"><span class="mono" data-i18n="fieldContact">联系方式</span><input name="contact" autocomplete="email" maxlength="80" required data-ph="fieldContactHint"><em class="err" data-err="contact" hidden></em></label>
+              <fieldset class="field field-wide"><legend class="mono" data-i18n="fieldTopic">想聊什么</legend><div class="chips" id="topic-chips"></div><em class="err" data-err="topic" hidden></em></fieldset>
+              <label class="field field-wide"><span class="mono" data-i18n="fieldNote">补充（可选）</span><textarea name="note" rows="3" maxlength="600" data-ph="fieldNoteHint"></textarea></label>
+            </div>
+            <button class="btn btn-light btn-wide" type="submit"><span data-i18n="confirm">确认预约</span><span class="arr" aria-hidden="true">→</span></button>
+          </form>
+
+          <div class="sched-panel sched-done" id="sched-done" hidden tabindex="-1">
+            <svg class="done-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m16 27 7 7 13-15"/></svg>
+            <h3 data-i18n="doneTitle">预约请求已生成</h3>
+            <p class="done-text" data-i18n="doneText"></p>
+            <dl class="done-sum" id="done-sum"></dl>
+            <div class="done-actions">
+              <a class="btn btn-light" id="done-cal" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="doneCal">在 Cal.com 锁定时间</span><span class="arr" aria-hidden="true">↗</span></a>
+              <a class="btn btn-light" id="done-email" hidden><span data-i18n="doneEmail">发送预约邮件</span><span class="arr" aria-hidden="true">↗</span></a>
+              <button class="btn btn-ghost" type="button" id="done-copy"><span data-i18n="doneCopy">复制预约信息</span></button>
+              <button class="btn btn-ghost" type="button" id="done-contact" data-open-wechat aria-haspopup="dialog" aria-controls="wechat-dialog"><span data-i18n="doneContact">通过微信发给我</span><span class="arr" aria-hidden="true">→</span></button>
+            </div>
+            <button class="back mono" type="button" id="done-edit"><span aria-hidden="true">↺</span> <span data-i18n="doneEdit">重新选择</span></button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ——— Contact ——— -->
-    <footer class="footer" id="contact" aria-labelledby="contact-heading">
-      <div class="shell">
-        <div class="rule"><span class="mono rule-n">06</span><p class="mono rule-t" data-i18n="contactLabel">联系</p><span class="rule-line" aria-hidden="true"></span><span class="mono rule-meta" aria-hidden="true">Say hello</span></div>
-        <div class="foot-grid">
-          <h2 class="h-giant" id="contact-heading"><span class="line"><span>Let’s</span></span> <span class="line"><span><em>talk.</em></span></span></h2>
-          <div class="foot-side">
-            <p class="sec-intro reveal" data-i18n="contactIntro"></p>
-            <ul class="links">
-              <li class="reveal"><a href="#coffee"><span data-i18n="contactCoffee">预约 coffee chat</span><span class="mono" data-i18n="contactCoffeeMeta">30 分钟</span><span class="arr" aria-hidden="true">→</span></a></li>
-              <li class="reveal" style="--d:60ms"><button type="button" data-open-wechat aria-haspopup="dialog" aria-controls="wechat-dialog"><span data-i18n="contactWeChat">微信</span><span class="mono" data-i18n="contactWeChatMeta">扫码添加</span><span class="arr" aria-hidden="true">→</span></button></li>
-              <li class="reveal" style="--d:120ms"><a href="https://bonjour.bio/sej74z" target="_blank" rel="noopener noreferrer"><span>Bonjour</span><span class="mono">bonjour.bio/sej74z</span><span class="arr" aria-hidden="true">↗</span></a></li>
-              <li class="reveal" style="--d:180ms"><a href="https://github.com/NorthingPalinode" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="mono">@NorthingPalinode</span><span class="arr" aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="foot-bar mono">
-          <span>© 2026 Giotto</span>
-          <button type="button" class="motion-btn" id="motion-control" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="motion-label">暂停动画</span></button>
-          <a href="#top"><span data-i18n="backTop">回到顶部</span> ↑</a>
-        </div>
+    <footer class="foot" data-form="5" data-x="0" data-alpha=".35" data-accent="#ffb36b" data-tint="#ffe6cc" data-norail>
+      <nav class="foot-links" aria-label="Contact">
+        <a href="#book"><span>Coffee chat</span><span class="mono" data-i18n="footBook">预约 ↓</span></a>
+        <button type="button" data-open-wechat><span data-i18n="contactWeChat">微信</span><span class="mono" data-i18n="footScan">扫码 ↗</span></button>
+        <a href="https://bonjour.bio/sej74z" target="_blank" rel="noopener noreferrer"><span>Bonjour</span><span class="mono">sej74z ↗</span></a>
+        <a href="https://github.com/NorthingPalinode" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="mono">@NorthingPalinode ↗</span></a>
+      </nav>
+      <div class="foot-name" aria-hidden="true"><span>G</span><span>I</span><span>O</span><span>T</span><span>T</span><span>O</span></div>
+      <div class="foot-bottom mono">
+        <span>© 2026 Giotto · <span data-i18n="footNote">亲手设计与开发</span></span>
+        <button type="button" class="motion-btn" id="motion-control" aria-pressed="false"><i aria-hidden="true"></i><span id="motion-label">暂停动画</span></button>
+        <a href="#top" data-i18n="backTop">回到顶部 ↑</a>
       </div>
-      <p class="foot-word" aria-hidden="true">Giotto</p>
     </footer>
 
-    <dialog class="case wechat-dialog" id="wechat-dialog" aria-labelledby="wechat-title" aria-describedby="wechat-hint">
-      <div class="case-sheet wechat-sheet">
-        <header class="case-header wechat-header">
-          <h2 id="wechat-title" data-i18n="contactWeChat">微信</h2>
-          <form method="dialog"><button type="submit" class="icon-btn" aria-label="关闭微信二维码" data-i18n-label="closeWeChat" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
-        </header>
-        <img src="./assets/wechat-qr.jpg" alt="Giotto 的微信二维码" data-i18n-label="wechatQr" width="820" height="1212" loading="lazy">
-        <p class="wechat-hint" id="wechat-hint" data-i18n="wechatHint">用微信扫一扫添加我</p>
+    <dialog id="video-dialog" class="dlg-video" aria-label="古代热搜辟谣局项目短片" data-i18n-label="videoLabel">
+      <div class="dlg">
+        <div class="dlg-head mono"><span data-i18n="historyTitle">古代热搜辟谣局</span><button type="button" data-close><span data-i18n="close">关闭</span> ✕</button></div>
+        <video controls playsinline preload="none" poster="./assets/ancient-poster.webp" data-src="./assets/ancient-hot-search-promo.mp4"></video>
       </div>
     </dialog>
-
-    <dialog class="case" id="case-dialog" aria-labelledby="case-title">
-      <div class="case-sheet">
-        <header class="case-header">
-          <div><p class="case-type mono" id="case-type"></p><h2 id="case-title"></h2></div>
-          <form method="dialog"><button class="icon-btn close" aria-label="关闭项目详情" data-i18n-label="closeCase" value="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
-        </header>
-        <div class="case-tabs" role="tablist" aria-label="项目信息" data-i18n-label="caseTabs">
-          <span class="case-pill" aria-hidden="true"></span>
-          <button type="button" id="case-tab-overview" role="tab" aria-selected="true" aria-controls="case-panel" data-case-view="overview" data-i18n="overview">概览</button>
-          <button type="button" id="case-tab-demo" role="tab" aria-selected="false" aria-controls="case-panel" data-case-view="demo" tabindex="-1"></button>
-        </div>
-        <div class="case-body" id="case-panel" role="tabpanel" aria-labelledby="case-tab-overview" tabindex="0"></div>
-        <footer class="case-footer"><a class="btn btn-light" id="case-repo" target="_blank" rel="noopener noreferrer"><span data-i18n="viewRepo">查看 GitHub 仓库</span><span class="arr" aria-hidden="true">↗</span></a></footer>
+    <dialog id="wechat-dialog" class="dlg-qr" aria-label="Giotto 的微信二维码" data-i18n-label="wechatQr">
+      <div class="dlg">
+        <div class="dlg-head mono"><span>WeChat</span><button type="button" data-close><span data-i18n="close">关闭</span> ✕</button></div>
+        <img src="./assets/wechat-qr.jpg" alt="Giotto 的微信二维码" width="820" height="1212" loading="lazy" decoding="async">
+        <p data-i18n="wechatHint">用微信扫一扫添加我</p>
       </div>
     </dialog>
   </body>

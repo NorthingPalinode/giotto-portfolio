@@ -35,7 +35,7 @@ const server = createServer(async (req, res) => {
   try {
     let pathname = new URL(req.url, "http://localhost").pathname;
     if (pathname === "/") pathname = "/index.html";
-    if (!/^\/(?:[a-zA-Z0-9_-]+\.[a-z0-9]+|assets\/[a-zA-Z0-9_-]+\.[a-z0-9]+)$/.test(pathname)) {
+    if (!/^\/(?:[a-zA-Z0-9_-]+\.[a-z0-9]+|(?:assets|concepts)\/[a-zA-Z0-9_-]+\.[a-z0-9]+)$/.test(pathname)) {
       res.writeHead(404).end();
       return;
     }
